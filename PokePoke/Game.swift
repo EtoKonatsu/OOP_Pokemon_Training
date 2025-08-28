@@ -15,7 +15,7 @@ class Game {
         self.pokemon1 = pokemon1
         self.pokemon2 = pokemon2
     }
-    
+
     func battle() {
         self.start()
         let (winner, loser) = attack()
@@ -25,7 +25,7 @@ class Game {
         print("\(pokemon1.name) があらわれた！\(pokemon1.name)のHPは\(pokemon1.hp)だ！")
         print("\(pokemon2.name) があらわれた！\(pokemon2.name)のHPは\(pokemon2.hp)だ！")
     }
-    
+
     private func attack() -> (winner: Pokemon, loser: Pokemon) {
         while true{
             let (first, second) = decideOrder(pokemon1: pokemon1, pokemon2: pokemon2)
@@ -35,7 +35,7 @@ class Game {
             if second.isFainted() {
                 return (winner: first, loser: second)
             }
-            
+
             second.attack(target: first)
             if first.isFainted() {
                 return (winner: second, loser: first)

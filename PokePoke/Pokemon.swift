@@ -16,9 +16,9 @@ class Pokemon {
     private var currentHp: Int
     fileprivate var attackPower: Int
     private var speed: Int
-
-
-
+    
+    
+    
     init(name: String, hp: Int, atk: Int, spd: Int) {
         //        self.name = name
         //        self.hp = hp
@@ -28,14 +28,14 @@ class Pokemon {
         self.currentHp = min(max(0,hp),maxHp)
         self.attackPower = atk
         self.speed = spd
-
+        
     }
     var name: String {
         get{
             return pokemonName
         }
     }
-
+    
     var hp: Int {
         get {
             return currentHp
@@ -49,28 +49,28 @@ class Pokemon {
             }
         }
     }
-
+    
     var spd: Int {
         get{
             return speed
         }
     }
-
+    
     func attack(target: Pokemon) {
         target.hp -= self.attackPower
         print("\(name)のこうげき！", terminator: "")
         attackMassage(target: target)
     }
-
+    
     func attackMassage(target: Pokemon){
     }
-
+    
     func isFainted() -> Bool {
         return self.hp <= 0
     }
-
-
-
+    
+    
+    
 }
 
 class Pikachu: Pokemon{
