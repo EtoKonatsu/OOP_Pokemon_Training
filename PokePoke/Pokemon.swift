@@ -7,7 +7,7 @@
 
 import Foundation
 
-class Pokemon {
+class Pokemon: PokemonInterface {
     //    let name: String
     //    let hp: Int
     //    let atk: Int
@@ -43,30 +43,35 @@ class Pokemon {
             if newValue < 0 {
                 currentHp = 0
             }else if newValue > maxHp{
-                self.currentHp = newValue
+                self.currentHp = maxHp
             }else{
                 currentHp = newValue
             }
         }
     }
-    
+
+    var atk: Int {
+        get {
+            return attackPower
+        }
+    }
+
     var spd: Int {
         get{
             return speed
         }
     }
     
-    func attack(target: Pokemon) {
-        target.hp -= self.attackPower
+    func attack(target: PokemonInterface) {
         print("\(name)のこうげき！", terminator: "")
         attackMassage(target: target)
     }
     
-    func attackMassage(target: Pokemon){
+    func attackMassage(target: PokemonInterface){
     }
     
     func isFainted() -> Bool {
-        return self.hp <= 0
+        return currentHp <= 0
     }
     
     
@@ -77,7 +82,7 @@ class Pikachu: Pokemon{
     init() {
         super.init(name: "ピカチュウ", hp: 20, atk: 10, spd: 22)
     }
-    override func attackMassage(target: Pokemon){
+    override func attackMassage(target: PokemonInterface){
         print("10万ボルト！\(target.name)は\(attackPower)ダメージもらった！\(target.name)のHPは\(target.hp)だ！")
     }
 }
@@ -86,7 +91,7 @@ class Hitokage: Pokemon{
     init() {
         super.init(name: "ヒトカゲ", hp: 18, atk: 5, spd: 33)
     }
-    override func attackMassage(target: Pokemon){
+    override func attackMassage(target: PokemonInterface){
         print("ひのこ！\(target.name)は\(attackPower)ダメージもらった！\(target.name)のHPは\(target.hp)だ！")
     }
 }

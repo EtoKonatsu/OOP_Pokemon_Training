@@ -7,17 +7,28 @@
 
 import Foundation
 
-class Game {
-    private var pokemon1: Pokemon
-    private var pokemon2: Pokemon
+protocol PokemonInterface {
+    var name: String { get }
+    var hp: Int { get set }
+    var atk: Int { get }
+    var spd: Int { get }
 
-    init (pokemon1: Pokemon, pokemon2: Pokemon) {
+    func attack(target: PokemonInterface)
+    func attackMassage(target: PokemonInterface)
+    func isFainted() ->Bool
+}
+
+class Game {
+    private var pokemon1: PokemonInterface
+    private var pokemon2: PokemonInterface
+
+    init (pokemon1: PokemonInterface, pokemon2: PokemonInterface) {
         self.pokemon1 = pokemon1
         self.pokemon2 = pokemon2
     }
 
     func battle() {
-        self.start()
+        start()
         let (winner, loser) = attack()
         showResult(winner: winner, loser: loser)
     }
@@ -26,16 +37,18 @@ class Game {
         print("\(pokemon2.name) があらわれた！\(pokemon2.name)のHPは\(pokemon2.hp)だ！")
     }
 
-    private func attack() -> (winner: Pokemon, loser: Pokemon) {
+    private func attack() -> (winner: PokemonInterface, loser: PokemonInterface) {
         while true{
-            let (first, second) = decideOrder(pokemon1: pokemon1, pokemon2: pokemon2)
+            var (first, second) = decideOrder(pokemon1: pokemon1, pokemon2: pokemon2)
             print("先行: \( first.name)！")
 
+            second.hp -= first.atk
             first.attack(target: second)
             if second.isFainted() {
                 return (winner: first, loser: second)
             }
 
+            first.hp -= second.atk
             second.attack(target: first)
             if first.isFainted() {
                 return (winner: second, loser: first)
@@ -43,7 +56,7 @@ class Game {
         }
     }
 
-    private func decideOrder(pokemon1: Pokemon, pokemon2: Pokemon) -> (first: Pokemon, second: Pokemon) {
+    private func decideOrder(pokemon1: PokemonInterface, pokemon2: PokemonInterface) -> (first: PokemonInterface, second: PokemonInterface) {
         if pokemon1.spd > pokemon2.spd {
             return (first: pokemon1, second: pokemon2)
         } else if pokemon2.spd > pokemon1.spd {
@@ -53,7 +66,9 @@ class Game {
         }
     }
 
-    private func showResult(winner: Pokemon, loser: Pokemon) {
+    private func showResult(winner: PokemonInterface, loser: PokemonInterface) {
         print("\(loser.name)はたおれた。\(winner.name)のかち！")
     }
 }
+
+
